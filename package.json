@@ -1,0 +1,51 @@
+{
+  "name": "backend-boilerplate",
+  "version": "1.0.0",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "setup-db": "node src/utils/createTables.js",
+    "test": "cucumber-js",
+    "test:health": "cucumber-js tests/features/health.feature",
+    "test:user": "cucumber-js tests/features/user.feature",
+    "test:watch": "nodemon --exec \"npm test\"",
+    "test:basic": "node test-basic.js",
+    "test:structure": "node test-structure.js",
+    "test:unit": "jest",
+    "test:unit:watch": "jest --watch",
+    "test:unit:coverage": "jest --coverage",
+    "pretest:coverage": "rm -rf coverage && mkdir -p coverage",
+    "test:coverage:unit": "jest --coverage --coverageDirectory=coverage/unit",
+    "test:coverage:integration": "nyc --report-dir=coverage/integration --reporter=lcov npm run test || true",
+    "test:coverage:merge": "node -e \"const fs=require('fs');const lcovUnit=fs.readFileSync('coverage/unit/lcov.info','utf8').trim();const lcovInteg=fs.readFileSync('coverage/integration/lcov.info','utf8').trim();fs.writeFileSync('coverage/lcov.info',lcovUnit+(lcovUnit&&lcovInteg?'\\n':'')+lcovInteg);\" && npx genhtml coverage/lcov.info -o coverage/html-report 2>/dev/null || echo 'genhtml not available, using manual report copy' && cp -r coverage/unit/lcov-report coverage/html-report",
+    "test:coverage": "npm run pretest:coverage && npm run test:coverage:unit && npm run test:coverage:integration && npm run test:coverage:merge"
+  },
+  "keywords": [
+    "node",
+    "express",
+    "postgresql",
+    "api",
+    "boilerplate"
+  ],
+  "author": "",
+  "license": "ISC",
+  "description": "A Node.js backend boilerplate with Express and PostgreSQL",
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "helmet": "^7.0.0",
+    "jsonwebtoken": "^9.0.2",
+    "morgan": "^1.10.0",
+    "pg": "^8.11.3"
+  },
+  "devDependencies": {
+    "@cucumber/cucumber": "^11.3.0",
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.10",
+    "nyc": "^17.1.0",
+    "supertest": "^7.1.1"
+  }
+}
